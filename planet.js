@@ -176,7 +176,7 @@ function hasChange() {
     let saved = getSystemsFromLocalStorage();
     let savedPlanets = saved.get(systemName);
     //if their size is not same, there's definetly change
-    if (savedPlanets.size !== planets.size)
+    if (savedPlanets?.size !== planets?.size)
         return true;
     //compare the key value one by one
     for (let [planet, info] of planets.entries()) {

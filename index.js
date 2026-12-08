@@ -91,7 +91,6 @@ window.addEventListener("pageshow", () => {
     let systems_json = localStorage.getItem("systems");
     systems = new Map((JSON.parse(systems_json) || [])
         .map(([outerKey, innerMap]) => [outerKey, new Map(innerMap)]));
-    console.log(systems_json)
     loadGameSaveCards();
     //restore music volume
     let storedMusicVolume = localStorage.getItem("musicVolume");
@@ -127,7 +126,6 @@ document.addEventListener("click", () => { bgm.play(); });
 //the three parameters are boolean values, update if true
 function updateLocalStorage(updateSystems, updateCurrSystem, updateIsLoaded) {
     if (updateSystems) {
-        console.log(systems);
         localStorage.setItem("systems", JSON.stringify([...systems]
             .map(([key, val]) => [key, [...val]])));
     }
@@ -199,14 +197,11 @@ async function getSystemInputFromQueryBox(text) {
         }
         function confirmBtnFunc() {
             name = nameInput.value.toLowerCase();
-            console.log(name, "from getInputFromQueryBox")
             let err_text = "";
             if (name === "")
                 err_text += "[system name cannot be empty]\n";
             if (systems.has(name))
                 err_text += `[system name "${name}" already occupied]`;
-            console.log(err_text)
-            console.log(systems, "system map")
             if (err_text !== "") {
                 showMessageBox(err_text);
                 removeBothListener(); // remember to remove listeners when name is not valid
@@ -274,7 +269,6 @@ async function getConfirmFromQueryBox(text) {
 
 newGameBtn.addEventListener("click", async () => {
     let result = await getSystemInputFromQueryBox("Enter system name");
-    console.log("foo" ,result)
     if (!result.success)
         return;
     isLoaded = false;
@@ -340,7 +334,6 @@ gameSaveCards.addEventListener("click", async (event) => {
         if (recentlyDeleted.has(name)) {
             let result = await getSystemInputFromQueryBox(`"${name}" already exists in "Recently deleted"\n[click "cancel" to overwrite OR rename current system]`);
             //return if user entered nothing or yet another duplicate in systems map
-            console.log(result)
             if (result.inputError) {
                 showMessageBox(result.errorText);
                 return;
@@ -354,10 +347,8 @@ gameSaveCards.addEventListener("click", async (event) => {
             if (result.success)
                 name = result.name;
         }
-        console.log(name)
         //set the deleted system into session storage
         recentlyDeleted.set(name, systems.get(originalName));
-        console.log(recentlyDeleted)
         updateSessionStorage();
         //delete current system from map
         systems.delete(originalName);
@@ -390,16 +381,11 @@ deletedBtn.addEventListener("click", async () => {
     //this function will be passed into the event listener for "change" later
     function getCheckedSystems(event) {
         let target = event.target;
-        console.log(target)
         let targetName = target.nextElementSibling.textContent;
-        if (target.checked) {
-            console.log("checked")
+        if (target.checked) 
             checkedSystem.set(targetName, target.closest(".checkBox"));
-        }
-        else {
-            console.log("unchecked")
+        else
             checkedSystem.delete(targetName);
-        }
     }
     let toRestore = await new Promise((resolve) => {
         restoreBtn.addEventListener("click", () => { resolve(true); }, { once: true });
@@ -410,20 +396,17 @@ deletedBtn.addEventListener("click", async () => {
     checkBoxList.removeEventListener("change", getCheckedSystems);
     if (!toRestore)
         return;
-    console.log(checkedSystem, "checksystem")
     //nothing is checked
     if (checkedSystem.length === 0)
         return;
     //restore the planets one by one into systems map
     for (let [name, box] of checkedSystem) {
-        console.log(name)
         let originalName = name;
         //save the system info first, the name will be modified later if there's duplicates
         let systemInfo = recentlyDeleted.get(name);
         //if systems map already have such name, ask user to change the name of to be restored system
         if (systems.has(name)) {
             let result = await getSystemInputFromQueryBox(`"${name}" already exists, enter a new name\n[click cancel to abandon restore]`);
-            console.log(result)
             //if user enter another duplicate, just continue and let them try again next time
             if (result.cancelled)
                 continue;
@@ -541,7 +524,6 @@ jsonTextInput.addEventListener("drop", async (event) => {
     }
     let fileText = "";
     for (let file of files) {
-        console.log(file.type)
         if (file.type === "application/json") {
             let currText = await file.text();
             fileText += currText;
