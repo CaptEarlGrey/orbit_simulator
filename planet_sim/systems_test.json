@@ -1,0 +1,74 @@
+[
+  [
+    "solaris",
+    [
+      ["sun", {"radius": "34", "orbit": "0", "color": "#ffa500", "period": "0", "center": "sun"}],
+      ["inner_rock", {"radius": "10", "orbit": "130", "color": "#b0bec5", "period": "3.5", "center": "sun"}],
+      ["terra", {"radius": "16", "orbit": "240", "color": "#29b6f6", "period": "8.0", "center": "sun"}],
+      ["luna", {"radius": "5", "orbit": "40", "color": "#cfd8dc", "period": "2.0", "center": "terra"}],
+      ["station", {"radius": "2", "orbit": "15", "color": "#ffffff", "period": "0.8", "center": "luna"}],
+      ["colossus", {"radius": "24", "orbit": "420", "color": "#d7ccc8", "period": "18.5", "center": "sun"}],
+      ["titan", {"radius": "8", "orbit": "65", "color": "#ffb74d", "period": "4.0", "center": "colossus"}],
+      ["probe", {"radius": "2", "orbit": "20", "color": "#e0f7fa", "period": "1.0", "center": "titan"}]
+    ]
+  ],
+  [
+    "aetheria",
+    [
+      ["sun", {"radius": "32", "orbit": "0", "color": "#ffb300", "period": "0", "center": "sun"}],
+      ["mercury", {"radius": "11", "orbit": "150", "color": "#ff7043", "period": "4.2", "center": "sun"}],
+      ["zephyr", {"radius": "15", "orbit": "280", "color": "#26a69a", "period": "10.5", "center": "sun"}],
+      ["aerie", {"radius": "6", "orbit": "45", "color": "#80cbc4", "period": "2.5", "center": "zephyr"}],
+      ["goliath", {"radius": "22", "orbit": "460", "color": "#ab47bc", "period": "22.0", "center": "sun"}],
+      ["storm", {"radius": "9", "orbit": "70", "color": "#ce93d8", "period": "5.0", "center": "goliath"}],
+      ["spark", {"radius": "3", "orbit": "22", "color": "#f3e5f5", "period": "1.2", "center": "storm"}]
+    ]
+  ],
+  [
+    "zephyra",
+    [
+      ["sun", {"radius": "30", "orbit": "0", "color": "#ffca28", "period": "0", "center": "sun"}],
+      ["vanguard", {"radius": "13", "orbit": "180", "color": "#66bb6a", "period": "6.0", "center": "sun"}],
+      ["sentinel", {"radius": "5", "orbit": "35", "color": "#c8e6c9", "period": "1.8", "center": "vanguard"}],
+      ["horizon", {"radius": "18", "orbit": "340", "color": "#42a5f5", "period": "14.0", "center": "sun"}],
+      ["beacon", {"radius": "7", "orbit": "50", "color": "#bbdefb", "period": "3.2", "center": "horizon"}],
+      ["relay", {"radius": "2", "orbit": "18", "color": "#ffffff", "period": "0.9", "center": "beacon"}]
+    ]
+  ],
+  [
+    "lumina",
+    [
+      ["sun", {"radius": "35", "orbit": "0", "color": "#ff9800", "period": "0", "center": "sun"}],
+      ["prime", {"radius": "14", "orbit": "200", "color": "#ffeb3b", "period": "7.2", "center": "sun"}],
+      ["secunda", {"radius": "8", "orbit": "42", "color": "#fff9c4", "period": "2.2", "center": "prime"}],
+      ["tertia", {"radius": "17", "orbit": "360", "color": "#00bcd4", "period": "15.5", "center": "sun"}],
+      ["major", {"radius": "9", "orbit": "55", "color": "#b2ebf2", "period": "3.8", "center": "tertia"}],
+      ["minor", {"radius": "4", "orbit": "22", "color": "#e0f7fa", "period": "1.5", "center": "major"}],
+      ["ultima", {"radius": "20", "orbit": "520", "color": "#3f51b5", "period": "26.0", "center": "sun"}]
+    ]
+  ],
+  [
+    "vortex",
+    [
+      ["sun", {"radius": "33", "orbit": "0", "color": "#ff5722", "period": "0", "center": "sun"}],
+      ["drift", {"radius": "12", "orbit": "170", "color": "#8bc34a", "period": "5.5", "center": "sun"}],
+      ["surge", {"radius": "16", "orbit": "310", "color": "#03a9f4", "period": "12.0", "center": "sun"}],
+      ["triton", {"radius": "7", "orbit": "48", "color": "#80deea", "period": "3.0", "center": "surge"}],
+      ["pulse", {"radius": "19", "orbit": "470", "color": "#9c27b0", "period": "21.0", "center": "sun"}],
+      ["echo", {"radius": "8", "orbit": "60", "color": "#e1bee7", "period": "4.5", "center": "pulse"}],
+      ["whisper", {"radius": "3", "orbit": "20", "color": "#f3e5f5", "period": "1.1", "center": "echo"}]
+    ]
+  ],
+  [
+    "stellaris",
+    [
+      ["sun", {"radius": "32", "orbit": "0", "color": "#ffb300", "period": "0", "center": "sun"}],
+      ["alpha", {"radius": "10", "orbit": "160", "color": "#f44336", "period": "4.8", "center": "sun"}],
+      ["beta", {"radius": "13", "orbit": "270", "color": "#4caf50", "period": "9.8", "center": "sun"}],
+      ["ganymede", {"radius": "6", "orbit": "45", "color": "#d7ccc8", "period": "2.8", "center": "beta"}],
+      ["gamma", {"radius": "16", "orbit": "400", "color": "#00bcd4", "period": "17.5", "center": "sun"}],
+      ["callisto", {"radius": "7", "orbit": "55", "color": "#bcaaa4", "period": "3.5", "center": "gamma"}],
+      ["sub_callisto", {"radius": "2", "orbit": "18", "color": "#efebe9", "period": "1.0", "center": "callisto"}]
+    ]
+  ]
+]

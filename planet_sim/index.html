@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <link rel="stylesheet" href="index.css">
+        <title>Orbit Simulator Welcome</title>
+    </head>
+    <body>
+        <audio src="./utils/bgm.mp3" id="bgm"></audio>
+        <audio src="./utils/btn_click.wav" id="btn_click"></audio>
+        <main>
+            <img src="./utils/background.png">
+            <div id="welcome" class="glass">
+                <h1>2026<br>Orbit Simulator</h1>
+                <div id="btns">
+                    <button id="newGame" class="glass">New Game</button>
+                    <button id="loadGame" class="glass">Load Game</button>
+                    <button id="setting" class="glass">Setting</button>
+                    <button id="reset" class="glass">Reset</button>
+                    <button id="guide" class="glass">Guide</button>
+                </div>
+            </div>
+        </main>
+
+        <dialog id="query_name" class="glass">
+            <p>placeholder</p>
+            <input class="glass" minlength="1" maxlength="10" placeholder="system name">
+            <div>
+                <button id="confirm_name" class="glass" commandfor="query_name" command="close">confirm</button>
+                <button id="cancel_name" class="glass" commandfor="query_name" command="close">cancel</button>
+            </div>
+        </dialog>
+
+        <dialog id="query" class="glass">
+            <p>placeholder</p>
+            <div>
+                <button id="confirm_query" class="glass" commandfor="query" command="close">confirm</button>
+                <button id="cancel_query" class="glass" commandfor="query" command="close">cancel</button>
+            </div>
+        </dialog>
+
+        <dialog id="msg_box" class="glass">
+            <p>placeholder</p>
+            <button class="glass" commandfor="msg_box" command="close">close</button>
+        </dialog>
+
+        <dialog id="selectionBox" class="glass">
+            <p>Recently Deleted</p>
+            <div id="checkBoxList" class="glass">
+                <!--check boxes goes here-->
+            </div>
+            <div id="selectionBtns">
+                <button id="confirm_restore" class="glass" commandfor="selectionBox" command="close">restore</button>
+                <button id="cancel_restore" class="glass" commandfor="selectionBox" command="close">cancel</button>
+            </div>
+        </dialog>
+
+        <dialog id="game_saves" class="glass">
+            <p>Game Saves</p>
+            <div class="glass cardStack">
+                <!--system saves div goes here-->
+            </div>
+            <div id="gameSavesBtns">
+                <button id="deleted" class="glass">deleted</button>
+                <button id="jsonLoad" class="glass">JSON load</button>
+                <button id="closeSave" class="glass" commandfor="game_saves" command="close">close</button>
+            </div>
+        </dialog>
+
+        <dialog id="jsonDropZone" class="glass">
+            <p>Load systems from JSON<br>[see format specifications below]</p>
+            <textarea id="jsonTextInput" class="glass"></textarea>
+            <div id="jsonBtns">
+                <button id="submitJSON" class="glass">submit</button>
+                <button id="selectFile" class="glass">select JSON file</button>
+                <input id="jsonFileInput" type="file">
+                <button id="cancelSubmit" class="glass" commandfor="jsonDropZone" command="close">cancel</button>
+            </div>
+        </dialog>
+
+        <dialog id="setting_box" class="glass">
+            <p>Setting</p>
+            <div id="settingInputs">
+                <div>
+                    <label>Music Volume:</label>
+                    <input id="musicVolume" type="range" min="0" max="1" step="0.01">
+                    <button id="resetMusicVolume" class="glass">⟲</button>
+                </div>
+                <div>
+                    <label>Sound Effect:</label>
+                    <input id="soundEffect" type="range" min="0" max="1" step="0.01">
+                    <button id="resetSoundVolume" class="glass">⟲</button>
+                </div>
+            </div>
+            <div id="settingBtns">
+                <button id="settingConfirm" class="glass" commandfor="setting_box" command="close">confirm</button>
+                <button id="settingCancel" class="glass" commandfor="setting_box" command="close">cancel</button>
+            </div>
+        </dialog>
+
+        <script type="module" src="index.js"></script>
+    </body>
+    <footer>
+        <p>&copy; 2026 Orbit Simulator. All rights reserved.</p>
+    </footer>
+</html>
